@@ -1,54 +1,52 @@
-PAGES["curriculo-professor"] = 
+/* TELA: CURRÍCULO DO PROFESSOR (ver e editar; salvo por CPF) */
+PAGES["curriculo-professor"] = `
+<section class="screen screen-app">
+  <header class="app-bar-professor"><span class="app-bar-title">currículo</span></header>
+  <div class="back-row"><button class="btn-voltar" data-voltar>← voltar</button></div>
+  <div class="cv" id="cv"></div>
+</section>`;
 
-`<section class="screen screen-app" id="screen-estudante">
+function initCurriculo() {
+  ligarNavegacao();
+  const conta = contaAgora();
+  const chave = `curriculo:${conta.cpf}`;
+  const el = document.getElementById("cv");
+  const CONTATOS = [["cargo", "cargo"], ["email", "e-mail"], ["telefone", "telefone"], ["local", "cidade"]];
+  const SECOES = [["perfil", "Perfil"], ["experiencia", "Experiência profissional"],
+    ["formacao", "Formação"], ["habilidades", "Habilidades"]];
+  const ler = () => Storage.lerDado(chave, {});
 
-        <header class="app-bar-professor">
-            <span class="app-bar-title">currículo</span>
-            <button class="app-bar-menu" aria-label="menu">☰</button>
-        </header>
+  function ver() {
+    const c = ler();
+    const contatos = [c.email, c.telefone, c.local].filter(Boolean);
+    el.innerHTML = `
+      <article class="cv-folha">
+        <div class="cv-topo"><h2>${escaparTexto(conta.username)}</h2><p>${escaparTexto(c.cargo || "Professor(a)")}</p></div>
+        ${contatos.length ? `<p class="cv-contato">${contatos.map(escaparTexto).join("<br>")}</p>` : ""}
+        ${SECOES.filter(([k]) => c[k]).map(([k, t]) => `<h3>${t}</h3><p>${escaparTexto(c[k])}</p>`).join("")
+          || "<p>Seu currículo está vazio. Toque em editar para preencher.</p>"}
+      </article>
+      <button class="ele-btn ele-btn-largo" data-acao="editar">editar currículo</button>`;
+  }
 
-        <div class="back-row">
-            <button class="btn-voltar" data-voltar>← voltar</button>
-        </div>
+  function editar() {
+    const c = ler();
+    el.innerHTML = CONTATOS.map(([k, t]) =>
+      `<label class="cal-campo">${t}<input class="input" data-k="${k}" maxlength="100" value="${escaparTexto(c[k] || "")}"></label>`).join("")
+      + SECOES.map(([k, t]) =>
+      `<label class="cal-campo">${t.toLowerCase()}<textarea class="input" data-k="${k}" rows="4" maxlength="1500">${escaparTexto(c[k] || "")}</textarea></label>`).join("")
+      + `<button class="ele-btn ele-btn-largo" data-acao="salvar">salvar currículo</button>`;
+  }
 
-        <div class="card-body" id="estudante-menu">
-            <div class="stack">
-                <!--quadrado laranja de fundo do header do currículo-->
-                <div class="container-header-curriculo">
-                    <!--por enquanto div com cor, mas no futuro será uma imagem <img>-->
-                    <div class="imagem-curriculo"></div>
-                    <div class="informacoes-professor">
-                        <h2>nome do profissional</h2>
-                        <h3>cargo</h3>
-                        <p>endereço: rua tal bairro tal</p>
-                        <p>+xx (xx) xxxxx-xxxx</p>
-                        <p>exemplo@gmail.com</p>
-                    </div>
-                </div>
-
-                <div class="container-mensagem">
-                    <h3 class="titulo-curriculo">perfil</h3>
-
-                    <p id="mensagem-perfil">Essa é a minha mensagem para o meu currículo profissional de trabalho. hehe hehe hehe heh</p>
-                    
-                    <h3 class="titulo-curriculo">experiência profissional</h3>
-                    
-                    <ul class="lista-nao-ordenada-curriculo-professor">
-                        <li>alguma qualidade aí</li>
-                        <li>comunicação boa e ótimo trabalho em equipe</li>
-                        <li>um ótimo programador para seu trabalho</li>
-                    </ul>
-                </div>
-
-
-                <button class="nav-btn botao-editar" id="botao-editar-curriculo" data-ir="atualizar-curriculo" data-em-breve="1">📝</button>
-            
-            </div>
-
-            <p class="em-breve" id="professor-aviso" hidden></p>
-
-            <div class="home-bar">
-                <button class="home-btn" id="btn-home-professor" aria-label="início" data-home>⌂</button>
-            </div>
-        </div>
-        `;
+  el.addEventListener("click", (ev) => {
+    const acao = ev.target.dataset.acao;
+    if (acao === "editar") editar();
+    if (acao === "salvar") {
+      const novo = {};
+      el.querySelectorAll("[data-k]").forEach((i) => (novo[i.dataset.k] = i.value.trim()));
+      Storage.salvarDado(chave, novo);
+      ver();
+    }
+  });
+  ver();
+}

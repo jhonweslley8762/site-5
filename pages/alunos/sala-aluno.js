@@ -44,13 +44,13 @@ PAGES["sala-aluno"] = `
         <span class="nav-arrow">›</span>
       </button>
 
-      <button class="nav-btn nav-yellow" data-ir="eleicao-sala">
+      <button class="nav-btn nav-blue" data-ir="eleicao-sala">
         <span class="nav-icon">🗳️</span>
         <span class="nav-label">representante de sala</span>
         <span class="nav-arrow">›</span>
       </button>
 
-      <button class="nav-btn nav-blue" data-ir="responder-atividade"><span class="nav-label">responder atividades</span><span class="nav-arrow">›</span></button>
+      <button class="nav-btn nav-green" data-ir="responder-atividade"><span class="nav-label">responder atividades</span><span class="nav-arrow">›</span></button>
             <button class="nav-btn nav-blue" data-ir="reforco">
         <span class="nav-icon">📖</span>
         <span class="nav-label">reforço</span>

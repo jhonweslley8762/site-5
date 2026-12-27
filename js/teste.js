@@ -7,7 +7,7 @@
      - 12 turmas (6º ao 9º ano A/B e 1ª e 2ª série A/B)
      - 30 alunos por turma (360 alunos)
      - 15 professores, com matérias e disponibilidade
-     - 1 pessoa na gestão e 1 responsável
+ - 1 pessoa na gestão
      - dias de aula (seg–sex), matérias, aulas do dia e as
        matérias de cada turma já configuradas
      - notas de exemplo do 1º e 2º bimestre (média mínima 6,0)
@@ -141,7 +141,6 @@
 
   // gestão e responsável
   novaPessoa({ perfil: "gestao", nome: "Coordenadora Teste", nasc: "1982-05-14" });
-  novaPessoa({ perfil: "responsaveis", nome: "Responsável Teste", nasc: "1985-09-03" });
 
   // professores
   PROFESSORES.forEach(([materias, dias, faixa], i) => {
@@ -252,11 +251,10 @@ function initWelcomeTeste() {
   const alunos = contas.filter((c) => c.role.id === "aluno");
   const professores = contas.filter((c) => c.role.id === "professor");
   const gestao = contas.filter((c) => c.role.id === "gestao");
-  const responsaveis = contas.filter((c) => c.role.id === "responsaveis");
 
   document.getElementById("teste-resumo").innerHTML =
     `<strong>${escaparTexto(escola.nome)}</strong> · ${turmas.length} turmas · ${alunos.length} alunos · ` +
-    `${professores.length} professores · ${gestao.length} gestão · ${responsaveis.length} responsável`;
+    `${professores.length} professores · ${gestao.length} gestão`;
 
   const cpfBonito = (c) => Escola.formatarCpf(c.cpf);
   const botaoConta = (c, texto, detalhe) =>
@@ -284,8 +282,6 @@ function initWelcomeTeste() {
     <p class="et-nivel">gestão</p>
     ${gestao.map((c) => botaoConta(c, c.username, cpfBonito(c))).join("")}
 
-    <p class="et-nivel">responsável</p>
-    ${responsaveis.map((c) => botaoConta(c, c.username, cpfBonito(c))).join("")}
 
     <p class="et-nivel">professores (${professores.length})</p>
     ${professores
@@ -302,9 +298,18 @@ function initWelcomeTeste() {
     <div class="teste-alunos" id="teste-alunos"></div>
 
     <p class="et-nivel">atalhos</p>
+    <button class="btn-ghost" data-atalho="eleicao-sala">testar representante de sala (aluno)</button>
+    <button class="btn-ghost" data-atalho="grupos">testar grupos estudantis (aluno)</button>
     <button class="btn-ghost" id="teste-gerar">gerar e salvar o horário agora</button>
     <p class="muted" id="teste-gerar-info"></p>
     <p class="muted">senha de todas as contas: <strong>${senha}</strong></p>`;
+
+  // grupo de exemplo, para testar "entrar no grupo" e a conversa
+  if (!Storage.lerDado(`grupos:${escola.id}`, []).length && alunos.length > 1) {
+    const dono = alunos[1];
+    Storage.salvarDado(`grupos:${escola.id}`, [{ id: "exemplo", nome: "Clube de xadrez", descricao: "partidas no intervalo",
+      dono: dono.cpf, membros: [dono.cpf], mensagens: [{ cpf: dono.cpf, nome: dono.username, texto: "quem topa jogar na sexta?" }] }]);
+  }
 
   desenharAlunos(turmas[0]);
   document.getElementById("teste-turma").addEventListener("change", (e) => desenharAlunos(e.target.value));
@@ -314,6 +319,13 @@ function initWelcomeTeste() {
     if (escolaBtn) {
       state.escolaAtual = escolaBtn.dataset.escola;
       Router.navigate("escola-painel");
+      return;
+    }
+    const atalho = e.target.closest("[data-atalho]");
+    if (atalho) {
+      const turma = document.getElementById("teste-turma").value;
+      state.contaAtual = alunos.find((a) => a.turma === turma);
+      Router.navigate(atalho.dataset.atalho);
       return;
     }
     const entrar = e.target.closest("[data-entrar]");

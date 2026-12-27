@@ -237,7 +237,6 @@ function initEscolaPainel() {
       ["alunos", contar("aluno")],
       ["professores", contar("professor")],
       ["gestão", contar("gestao")],
-      ["responsáveis", contar("responsaveis")],
       ["aguardando 1º login", pendentes],
     ];
     document.getElementById("ep-resumo").innerHTML = cartoes
@@ -599,7 +598,6 @@ function initGestaoEscola() {
     ["alunos", contar("aluno")],
     ["professores", contar("professor")],
     ["gestão", contar("gestao")],
-    ["responsáveis", contar("responsaveis")],
   ]
     .map(([r, n]) => `<div class="data-card"><p class="data-label">${r}</p><p class="data-value">${n}</p></div>`)
     .join("");

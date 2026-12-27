@@ -18,7 +18,7 @@ PAGES["gestao"] = `
 
     <div class="card-body" id="gestao-menu">
         <div class="stack">
-            <button class="nav-btn nav-green" data-ir="calendario-gestao">
+            <button class="nav-btn nav-blue" data-ir="calendario-gestao">
                 <span class="nav-icon">🗓️</span>
                 <span class="nav-label">calendário escolar</span>
                 <span class="nav-arrow">›</span>
@@ -36,25 +36,25 @@ PAGES["gestao"] = `
                 <span class="nav-arrow">›</span>
             </button>
 
-            <button class="nav-btn nav-green" data-ir="comunicados-gestao">
+            <button class="nav-btn nav-yellow" data-ir="comunicados-gestao">
                 <span class="nav-icon">💬</span>
                 <span class="nav-label">comunicados da escola</span>
                 <span class="nav-arrow">›</span>
             </button>
 
-            <button class="nav-btn nav-green" data-ir="notas-gestao">
+            <button class="nav-btn nav-blue" data-ir="notas-gestao">
                 <span class="nav-icon">📝</span>
                 <span class="nav-label">notas das turmas</span>
                 <span class="nav-arrow">›</span>
             </button>
 
-            <button class="nav-btn nav-blue" data-ir="alunos-turmas">
+            <button class="nav-btn nav-yellow" data-ir="alunos-turmas">
                 <span class="nav-icon">👥</span>
                 <span class="nav-label">alunos e turmas</span>
                 <span class="nav-arrow">›</span>
             </button>
 
-            <button class="nav-btn nav-yellow" data-ir="representantes-gestao">
+            <button class="nav-btn nav-blue" data-ir="representantes-gestao">
                 <span class="nav-icon">🗳️</span>
                 <span class="nav-label">representantes de sala</span>
                 <span class="nav-arrow">›</span>

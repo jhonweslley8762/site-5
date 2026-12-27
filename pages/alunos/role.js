@@ -25,9 +25,6 @@ PAGES.role = `
     <button class="btn role-btn btn-blue" data-role="gestao">
       <span class="icon">🧑‍💼</span> gestão
     </button>
-    <button class="btn role-btn btn-green" data-role="responsaveis">
-      <span class="icon">👤</span> responsáveis
-    </button>
   </div>
 
 </section>

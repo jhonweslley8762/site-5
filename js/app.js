@@ -86,6 +86,8 @@ window.onScreenLoaded = function (name) {
         case "anotacoes": initTextoLivre("anotacoes"); break;
         case "informacoes": initTextoLivre("informacoes"); break;
         case "grupos": initGrupos(); break;
+        case "criar-grupo": initCriarGrupo(); break;
+        case "grupo-chat": initGrupoChat(); break;
         case "sala-aluno": initSalaAluno(); break;
         case "calendario": initCalendario(); break;
         case "calendario-escolar": Calendario.iniciar("escolar"); break;
@@ -114,7 +116,6 @@ window.onScreenLoaded = function (name) {
         case "gestao": initPaginaGestao(); break;
         case "curriculo-professor": initCurriculo(); break;
         case "pagina-pessoal-professor": initPaginaPessoalProfessores(); break;
-        case "pagina-escolas": initPaginaEscolas(); break;
         case "comunicados-escola-prof": iniciarComunicados(); break;
         case "comunicados-escola": iniciarComunicados(); break;
         case "comunicados-gestao": iniciarComunicados(); break;
@@ -134,7 +135,7 @@ window.onScreenLoaded = function (name) {
 // outra área é mandado de volta ao início).
 const TELAS_EXCLUSIVAS = {
     professor: ["calendario-professor", "criar-atividade", "lista-entrega", "atualizar-entrega", "presenca", "professor", "curriculo-professor", "pagina-pessoal-professor",
-                "pagina-escolas", "comunicados-escola-prof",
+                 "comunicados-escola-prof",
                 "professor-disponibilidade", "horario-professor",
                 "professor-notas", "professor-videos"],
     gestao: ["calendario-gestao", "gestao", "gestao-escola", "comunicados-gestao",
@@ -171,6 +172,8 @@ function podeAbrir(name) {
         case "anotacoes":
         case "informacoes":
         case "grupos":
+        case "criar-grupo":
+        case "grupo-chat":
         case "sala-aluno":
         case "calendario":
         case "calendario-escolar":
@@ -386,7 +389,6 @@ function initDashboard() {
         aluno: "área do estudante",
         professor: "área do professor",
         gestao: "área da gestão",
-        responsaveis: "área dos responsáveis",
     };
     document.getElementById("btn-abrir-estudante").textContent =
         `entrar na ${LABEL_POR_PERFIL[conta.role.id] || "área do estudante"}`;
@@ -396,7 +398,6 @@ function initDashboard() {
             aluno: "estudante",
             professor: "professor",
             gestao: "gestao",
-            // responsaveis: "pagina-responsavel",
         };
         const destino = TELA_POR_PERFIL[conta.role.id] || "estudante";
         Router.navigate(destino);
@@ -501,16 +502,6 @@ function initSalaAluno() {
 /* ---------------------------------------------------------
    TELA: GRUPOS ESTUDANTIS
    --------------------------------------------------------- */
-function initGrupos() {
-    ligarNavegacao();
-    ligarMenu("grupos-menu", "grupos-aviso");
-
-    document.getElementById("btn-novo-grupo").addEventListener("click", () => {
-        const aviso = document.getElementById("grupos-aviso");
-        aviso.textContent = "a tela de criar grupo ainda não foi feita.";
-        aviso.hidden = false;
-    });
-}
 
 /* ---------------------------------------------------------
    TELA: BOLETIM
@@ -644,21 +635,7 @@ function initPaginaPessoalProfessores() {
     });
 }
 
-function initPaginaEscolas() {
-    ligarNavegacao()
-    ligarMenu("professor-menu", "professor-aviso");
-    document.getElementById("btn-home-professor").addEventListener("click", () => {
-        Router.navigate("professor");
-    });
-}
 
-function initCurriculo() {
-    ligarNavegacao()
-    ligarMenu("professor-menu", "professor-aviso");
-    document.getElementById("btn-home-professor").addEventListener("click", () => {
-        Router.navigate("professor");
-    });
-}
 
 /* comunicados: js/telas-escola.js */
 

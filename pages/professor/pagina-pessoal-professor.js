@@ -20,17 +20,7 @@ PAGES["pagina-pessoal-professor"] = `
           <span class="nav-arrow">›</span>
         </button>
 
-        <button class="nav-btn nav-green" data-ir="anotacoes-professor" data-em-breve="1">
-          <span class="nav-icon">👥</span>
-          <span class="nav-label">anotações</span>
-          <span class="nav-arrow">›</span>
-        </button>
 
-        <button class="nav-btn nav-blue" data-ir="metas-professor" data-em-breve="1">
-          <span class="nav-icon">📝</span>
-          <span class="nav-label">metas trimestrais</span>
-          <span class="nav-arrow">›</span>
-        </button>
       </div>
 
       <p class="em-breve" id="professor-aviso" hidden></p>

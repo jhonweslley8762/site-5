@@ -10,6 +10,5 @@ const ROLES = {
     aluno: { id: "aluno", label: "aluno", tone: "blue" },
     professor: { id: "professor", label: "professor", tone: "green" },
     gestao: { id: "gestao", label: "gestão", tone: "blue" },
-    responsaveis: { id: "responsaveis", label: "responsáveis", tone: "green" },
 };
 

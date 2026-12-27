@@ -61,7 +61,7 @@ const Escola = (() => {
        login e senha (gerados pelo sistema),
        turmas[]  → { nome, nivel }   (a própria escola define)
        pessoas[] → { cpf, nome, perfil, turma }
-                   perfil: aluno | professor | gestao | responsaveis
+                   perfil: aluno | professor | gestao
 
      A escola cadastra os CPFs. Quando a pessoa digita o CPF no
      "primeiro login", cria a senha e a conta é gerada com os
@@ -76,7 +76,6 @@ const Escola = (() => {
     aluno: "aluno",
     professor: "professor",
     gestao: "gestão",
-    responsaveis: "responsável",
   };
   const NIVEIS = Object.keys(TURMAS_POR_NIVEL);
 
