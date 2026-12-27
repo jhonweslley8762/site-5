@@ -45,6 +45,15 @@ PAGES["professor"] = `
                 <span class="nav-label">vídeo-aulas de reforço</span>
                 <span class="nav-arrow">›</span>
             </button>
+            <button class="nav-btn nav-green" data-ir="calendario-professor">
+                <span class="nav-icon">🗓️</span>
+                <span class="nav-label">prazos de atividades</span>
+                <span class="nav-arrow">›</span>
+            </button>
+
+            <button class="nav-btn nav-blue" data-ir="criar-atividade"><span class="nav-label">criar atividade</span><span class="nav-arrow">›</span></button>
+            <button class="nav-btn nav-blue" data-ir="lista-entrega"><span class="nav-label">lista de entrega</span><span class="nav-arrow">›</span></button>
+            <button class="nav-btn nav-blue" data-ir="presenca"><span class="nav-label">presença</span><span class="nav-arrow">›</span></button>
             <button class="nav-btn nav-green" data-ir="horario-professor">
                 <span class="nav-icon">📅</span>
                 <span class="nav-label">meu horário</span>

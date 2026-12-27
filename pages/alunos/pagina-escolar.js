@@ -12,7 +12,7 @@ PAGES["pagina-escolar"] = `
 
         <div class="card-body" id="estudante-menu">
             <div class="stack">
-                <button class="nav-btn nav-blue" data-ir="calendario" data-em-breve="1">
+                <button class="nav-btn nav-blue" data-ir="calendario-escolar">
                     <span class="nav-icon">👤</span>
                     <span class="nav-label">Calendário</span>
                     <span class="nav-arrow">›</span>

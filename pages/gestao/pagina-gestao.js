@@ -18,6 +18,12 @@ PAGES["gestao"] = `
 
     <div class="card-body" id="gestao-menu">
         <div class="stack">
+            <button class="nav-btn nav-green" data-ir="calendario-gestao">
+                <span class="nav-icon">🗓️</span>
+                <span class="nav-label">calendário escolar</span>
+                <span class="nav-arrow">›</span>
+            </button>
+
             <button class="nav-btn nav-yellow" data-ir="horario-gestao">
                 <span class="nav-icon">📅</span>
                 <span class="nav-label">criar horário automático</span>

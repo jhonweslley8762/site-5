@@ -88,6 +88,10 @@ window.onScreenLoaded = function (name) {
         case "grupos": initGrupos(); break;
         case "sala-aluno": initSalaAluno(); break;
         case "calendario": initCalendario(); break;
+        case "calendario-escolar": Calendario.iniciar("escolar"); break;
+        case "calendario-professor": Calendario.iniciar("professor"); break;
+        case "calendario-gestao": Calendario.iniciar("gestao"); break;
+        case "criar-atividade": case "lista-entrega": case "atualizar-entrega": case "presenca": case "responder-atividade": initEntregas(name); break;
         case "chat-sala": initChatSala(); break;
         case "chat-gerencia": initChatGerencia(); break;
         case "pagina-escolar": initPaginaEscolar(); break;
@@ -129,11 +133,11 @@ window.onScreenLoaded = function (name) {
 // Telas que só um perfil deve abrir (quem digitar o #endereço de
 // outra área é mandado de volta ao início).
 const TELAS_EXCLUSIVAS = {
-    professor: ["professor", "curriculo-professor", "pagina-pessoal-professor",
+    professor: ["calendario-professor", "criar-atividade", "lista-entrega", "atualizar-entrega", "presenca", "professor", "curriculo-professor", "pagina-pessoal-professor",
                 "pagina-escolas", "comunicados-escola-prof",
                 "professor-disponibilidade", "horario-professor",
                 "professor-notas", "professor-videos"],
-    gestao: ["gestao", "gestao-escola", "comunicados-gestao",
+    gestao: ["calendario-gestao", "gestao", "gestao-escola", "comunicados-gestao",
              "representantes-gestao", "alunos-turmas",
              "horario-gestao", "turma-grade-gestao", "notas-gestao",
              "letivo-gestao", "disponibilidade-gestao"],
@@ -169,6 +173,8 @@ function podeAbrir(name) {
         case "grupos":
         case "sala-aluno":
         case "calendario":
+        case "calendario-escolar":
+        case "responder-atividade":
         case "chat-sala":
         case "chat-gerencia":
         case "pagina-escolar":
@@ -540,21 +546,7 @@ function initTextoLivre(nome) {
    TELA: CALENDÁRIO DE ATIVIDADES
    --------------------------------------------------------- */
 function initCalendario() {
-    ligarNavegacao();
-
-    const lista = document.getElementById("lista-meses");
-    const aviso = document.getElementById("calendario-aviso");
-
-    lista.addEventListener("click", (event) => {
-        const botao = event.target.closest(".month-btn");
-        if (!botao) return;
-
-        lista.querySelectorAll(".month-btn").forEach((b) => b.classList.remove("ativo"));
-        botao.classList.add("ativo");
-
-        aviso.textContent = `a tela de ${botao.textContent} ainda não foi feita.`;
-        aviso.hidden = false;
-    });
+    Calendario.iniciar("sala");
 }
 
 /* ---------------------------------------------------------
